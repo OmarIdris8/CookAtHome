@@ -1,0 +1,11 @@
+@model List<Recipe>
+
+<h2>All Recipes</h2>
+<ul>
+    @foreach (var recipe in Model)
+    {
+        <li>
+            <a asp-action="Details" asp-route-id="@recipe.Id">@recipe.Name</a>
+        </li>
+    }
+</ul>
