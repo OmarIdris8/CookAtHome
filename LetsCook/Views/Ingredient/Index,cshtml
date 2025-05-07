@@ -1,1 +1,9 @@
+@model List<Ingredient>
 
+<h2>All Ingredients</h2>
+<ul>
+    @foreach (var ing in Model)
+    {
+        <li>@ing.Name</li>
+    }
+</ul>
