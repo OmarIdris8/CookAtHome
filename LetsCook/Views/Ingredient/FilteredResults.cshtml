@@ -1,1 +1,19 @@
+@model List<Recipe>
 
+<h2>Recipes Matching Selected Ingredients</h2>
+
+@if (!Model.Any())
+{
+    <p>No recipes found.</p>
+}
+else
+{
+    <ul>
+        @foreach (var recipe in Model)
+        {
+            <li>
+                <a asp-controller="Recipe" asp-action="Details" asp-route-id="@recipe.Id">@recipe.Name</a>
+            </li>
+        }
+    </ul>
+}
