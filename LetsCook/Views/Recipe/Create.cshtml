@@ -7,12 +7,12 @@
 
 <form asp-action="Create" method="post">
     <div>
-        <label>Recipe Name</label>
+        <label asp-for="Name" class="form-label">Recipe Name</label>
         <input asp-for="Name" class="form-control" />
     </div>
 
     <div>
-        <label>Instructions</label>
+        <label asp-for="Instructions" class="form-label">Instructions</label>
         <textarea asp-for="Instructions" class="form-control"></textarea>
     </div>
 

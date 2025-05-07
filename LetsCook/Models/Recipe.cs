@@ -7,10 +7,10 @@ namespace LetsCook.Models
     {
         public int Id { get; set; }
 
-        [Required]
+        [Required(ErrorMessage ="Recipe name is required")]
         public string Name { get; set; }
 
-        [Required]
+        [Required(ErrorMessage ="Recipe instructions are required")]
         public string Instructions { get; set; }
 
         public List<IngredientRecipe> IngredientRecipes { get; set; } = new();
