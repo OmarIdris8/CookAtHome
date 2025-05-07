@@ -1,0 +1,16 @@
+@model Recipe
+
+<h2>@Model.Name</h2>
+
+<h4>Ingredients</h4>
+<ul>
+    @foreach (var ir in Model.IngredientRecipes)
+    {
+        <li>@ir.Ingredient.Name</li>
+    }
+</ul>
+
+<h4>Instructions</h4>
+<p>@Model.Instructions</p>
+
+<a asp-action="Index">Back to List</a>
