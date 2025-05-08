@@ -1,10 +1,10 @@
 @model List<Recipe>
 
-<h2>Recipes Matching Selected Ingredients</h2>
+<h2>Matching Recipes</h2>
 
 @if (!Model.Any())
 {
-    <p>No recipes found.</p>
+    <p>No recipes match all selected ingredients.</p>
 }
 else
 {
@@ -12,7 +12,9 @@ else
         @foreach (var recipe in Model)
         {
             <li>
-                <a asp-controller="Recipe" asp-action="Details" asp-route-id="@recipe.Id">@recipe.Name</a>
+                <a asp-controller="Recipe" asp-action="Details" asp-route-id="@recipe.Id">
+                    @recipe.Name
+                </a>
             </li>
         }
     </ul>
