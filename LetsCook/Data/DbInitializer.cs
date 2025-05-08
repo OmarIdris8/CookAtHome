@@ -14,7 +14,7 @@ namespace LetsCook.Data
             // Check if any recipes exist; if so, skip seeding
             if (context.Recipes.Any()) return;
 
-            // Sample ingredients
+            // all sample ingredients
             var ingredient = new Ingredient[]
             {
                 new Ingredient { Name = "Salt" },

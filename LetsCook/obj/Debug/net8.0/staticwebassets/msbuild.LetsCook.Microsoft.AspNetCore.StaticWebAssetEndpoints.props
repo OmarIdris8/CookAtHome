@@ -40,13 +40,13 @@
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\LetsCook.y6vzi10at1.bundle.scp.css'))</AssetFile>
       <Selectors><![CDATA[[]]]></Selectors>
       <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-qv5AVrFRWY9cxgLpZk3cyYNGIDCWAaIMuYhsbmY0O08="}]]]></EndpointProperties>
-      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"1126"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022qv5AVrFRWY9cxgLpZk3cyYNGIDCWAaIMuYhsbmY0O08=\u0022"},{"Name":"Last-Modified","Value":"Thu, 08 May 2025 04:44:37 GMT"}]]]></ResponseHeaders>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"1126"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022qv5AVrFRWY9cxgLpZk3cyYNGIDCWAaIMuYhsbmY0O08=\u0022"},{"Name":"Last-Modified","Value":"Thu, 08 May 2025 05:42:32 GMT"}]]]></ResponseHeaders>
     </StaticWebAssetEndpoint>
     <StaticWebAssetEndpoint Include="_content/LetsCook/LetsCook.y6vzi10at1.bundle.scp.css">
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\LetsCook.y6vzi10at1.bundle.scp.css'))</AssetFile>
       <Selectors><![CDATA[[]]]></Selectors>
       <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"y6vzi10at1"},{"Name":"integrity","Value":"sha256-qv5AVrFRWY9cxgLpZk3cyYNGIDCWAaIMuYhsbmY0O08="},{"Name":"label","Value":"_content/LetsCook/LetsCook.bundle.scp.css"}]]]></EndpointProperties>
-      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"1126"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022qv5AVrFRWY9cxgLpZk3cyYNGIDCWAaIMuYhsbmY0O08=\u0022"},{"Name":"Last-Modified","Value":"Thu, 08 May 2025 04:44:37 GMT"}]]]></ResponseHeaders>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"1126"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022qv5AVrFRWY9cxgLpZk3cyYNGIDCWAaIMuYhsbmY0O08=\u0022"},{"Name":"Last-Modified","Value":"Thu, 08 May 2025 05:42:32 GMT"}]]]></ResponseHeaders>
     </StaticWebAssetEndpoint>
     <StaticWebAssetEndpoint Include="_content/LetsCook/lib/bootstrap/dist/css/bootstrap-grid.agp80tu62r.css">
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\lib\bootstrap\dist\css\bootstrap-grid.css'))</AssetFile>

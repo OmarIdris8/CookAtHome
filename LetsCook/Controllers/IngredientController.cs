@@ -6,37 +6,40 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-public class IngredientController : Controller
+namespace LetsCook.Controllers
 {
-    private readonly LetsCookContext _context;
-
-    public IngredientController(LetsCookContext context)
+    public class IngredientController : Controller
     {
-        _context = context;
-    }
+        private readonly LetsCookContext _context;
 
-    public async Task<IActionResult> Index()
-    {
-        var ingredients = await _context.Ingredients.ToListAsync();
-        return View(ingredients);
-    }
+        public IngredientController(LetsCookContext context)
+        {
+            _context = context;
+        }
 
-    public async Task<IActionResult> Search()
-    {
-        var ingredients = await _context.Ingredients.ToListAsync();
-        return View(ingredients);
-    }
+        public async Task<IActionResult> Index()
+        {
+            var ingredients = await _context.Ingredients.ToListAsync();
+            return View(ingredients);
+        }
 
-    [HttpPost]
-    public async Task<IActionResult> FilterRecipes(List<int> selectedIngredients)
-    {
-        var recipes = await _context.Recipes
+        public async Task<IActionResult> Search()
+        {
+            var ingredients = await _context.Ingredients.ToListAsync();
+            return View(ingredients);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> FilterRecipes(List<int> selectedIngredients)
+        {
+            var recipes = await _context.Recipes
             .Include(r => r.IngredientRecipes)
             .ThenInclude(ir => ir.Ingredient)
             .Where(r => selectedIngredients.All(id =>
-                r.IngredientRecipes.Any(ir => ir.IngredientId == id)))
+            r.IngredientRecipes.Any(ir => ir.IngredientId == id)))
             .ToListAsync();
 
-        return View("FilteredResults", recipes);
+            return View("FilteredResults", recipes);
+        }
     }
 }
