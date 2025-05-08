@@ -14,5 +14,6 @@ namespace LetsCook.Data
             modelBuilder.Entity<IngredientRecipe>()
                 .HasKey(ir => new { ir.RecipeId, ir.IngredientId });
         }
-    }
+
+    }   
 }

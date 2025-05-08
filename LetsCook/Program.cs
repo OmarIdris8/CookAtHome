@@ -10,7 +10,9 @@ builder.Services.AddDbContext<LetsCookContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("LetsCookContext")));
 
 var app = builder.Build();
-
+var scope = app.Services.CreateScope();
+var context = scope.ServiceProvider.GetRequiredService<LetsCookContext>();
+DbInitializer.Seed(context);
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {

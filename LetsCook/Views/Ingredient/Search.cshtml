@@ -2,9 +2,9 @@
 
 <h2>Select Ingredients to Filter Recipes</h2>
 <form asp-action="FilterRecipes" method="post">
-    @foreach (var ing in Model)
+    @foreach (var ingredient in Model)
     {
-        <input type="checkbox" name="selectedIngredients" value="@ing.Id" /> @ing.Name <br />
+        <input type="checkbox" name="selectedIngredients" value="@ingredient.Id" /> @ingredient.Name <br />
     }
     <button type="submit">Search Recipes</button>
 </form>
