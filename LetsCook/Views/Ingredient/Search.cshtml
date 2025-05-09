@@ -1,10 +1,14 @@
 @model List<Ingredient>
 
-<h2>Select Ingredients to Filter Recipes</h2>
+<h2>Search Recipes by Ingredients</h2>
+
 <form asp-action="FilterRecipes" method="post">
     @foreach (var ingredient in Model)
     {
-        <input type="checkbox" name="selectedIngredients" value="@ingredient.Id" /> @ingredient.Name <br />
+        <div>
+            <input type="checkbox" name="selectedIngredients" value="@ingredient.Id" />
+            <label>@ingredient.Name</label>
+        </div>
     }
     <button type="submit">Search Recipes</button>
 </form>

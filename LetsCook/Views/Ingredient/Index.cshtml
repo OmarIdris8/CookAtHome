@@ -1,16 +1,9 @@
 @model List<LetsCook.Models.Ingredient>
 
 <h2>All Ingredients</h2>
-@if (Model.Any())
-{
-    <ul>
-        @foreach (var ingredient in Model)
-        {
-            <li>@ingredient.Name</li>
-        }
-    </ul>
-}
-else
-{
-    <p>No ingredients found.</p>
-}
+<ul>
+    @foreach (var ingredient in Model)
+    {
+        <li>@ingredient.Name</li>
+    }
+</ul>
