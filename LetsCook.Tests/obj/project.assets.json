@@ -6781,11 +6781,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\jfeli\\source\\repos\\sa-it2030sp25-final-project-group-5.2\\LetsCook.Tests\\LetsCook.Tests.csproj",
+      "projectUniqueName": "C:\\Users\\jfeli\\Source\\Repos\\sa-it2030sp25-final-project-group-5.3\\LetsCook.Tests\\LetsCook.Tests.csproj",
       "projectName": "LetsCook.Tests",
-      "projectPath": "C:\\Users\\jfeli\\source\\repos\\sa-it2030sp25-final-project-group-5.2\\LetsCook.Tests\\LetsCook.Tests.csproj",
+      "projectPath": "C:\\Users\\jfeli\\Source\\Repos\\sa-it2030sp25-final-project-group-5.3\\LetsCook.Tests\\LetsCook.Tests.csproj",
       "packagesPath": "C:\\Users\\jfeli\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\jfeli\\source\\repos\\sa-it2030sp25-final-project-group-5.2\\LetsCook.Tests\\obj\\",
+      "outputPath": "C:\\Users\\jfeli\\Source\\Repos\\sa-it2030sp25-final-project-group-5.3\\LetsCook.Tests\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -6806,8 +6806,8 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "projectReferences": {
-            "C:\\Users\\jfeli\\source\\repos\\sa-it2030sp25-final-project-group-5.2\\LetsCook\\LetsCook.csproj": {
-              "projectPath": "C:\\Users\\jfeli\\source\\repos\\sa-it2030sp25-final-project-group-5.2\\LetsCook\\LetsCook.csproj"
+            "C:\\Users\\jfeli\\Source\\Repos\\sa-it2030sp25-final-project-group-5.3\\LetsCook\\LetsCook.csproj": {
+              "projectPath": "C:\\Users\\jfeli\\Source\\Repos\\sa-it2030sp25-final-project-group-5.3\\LetsCook\\LetsCook.csproj"
             }
           }
         }

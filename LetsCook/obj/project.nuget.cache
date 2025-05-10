@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "BUnZsD6XpfI=",
+  "dgSpecHash": "ZBs1/pQ2+cI=",
   "success": true,
-  "projectFilePath": "C:\\Users\\jfeli\\source\\repos\\sa-it2030sp25-final-project-group-5.2\\LetsCook\\LetsCook.csproj",
+  "projectFilePath": "C:\\Users\\jfeli\\Source\\Repos\\sa-it2030sp25-final-project-group-5.3\\LetsCook\\LetsCook.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\jfeli\\.nuget\\packages\\humanizer.core\\2.14.1\\humanizer.core.2.14.1.nupkg.sha512",
     "C:\\Users\\jfeli\\.nuget\\packages\\microsoft.bcl.asyncinterfaces\\7.0.0\\microsoft.bcl.asyncinterfaces.7.0.0.nupkg.sha512",

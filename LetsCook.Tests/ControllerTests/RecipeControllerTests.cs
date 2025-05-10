@@ -5,14 +5,14 @@ using LetsCook.Data;
 using Xunit;
 using Microsoft.EntityFrameworkCore;
 
-namespace LetsCook.Tests
+namespace LetsCook.Tests.ControllerTests
 {
     public class RecipeControllerTests
     {
         private LetsCookContext GetDbContext()
         {
             var options = new DbContextOptionsBuilder<LetsCookContext>()
-                .UseInMemoryDatabase(databaseName: System.Guid.NewGuid().ToString())
+                .UseInMemoryDatabase(databaseName: Guid.NewGuid().ToString())
                 .EnableSensitiveDataLogging()
                 .Options;
 
@@ -25,10 +25,10 @@ namespace LetsCook.Tests
         {
             var context = GetDbContext();
             context.Recipes.Add(new Recipe
-            { 
-                Id = 1, 
-                Name = "Test", 
-                Instructions = "Example" 
+            {
+                Id = 1,
+                Name = "Test",
+                Instructions = "Example"
             });
             context.SaveChanges();
 
@@ -70,7 +70,7 @@ namespace LetsCook.Tests
         {
             var context = GetDbContext();
             var controller = new RecipeController(context);
-            var recipe = new Recipe { Name = "Test" , Instructions = "Example"};
+            var recipe = new Recipe { Name = "Test", Instructions = "Example" };
             var selectedIngredients = new List<int> { 1 };
 
             var result = await controller.Create(recipe, selectedIngredients);
