@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\oshag\\source\\repos\\sa-it2030sp25-final-project-group-5\\LetsCook.Tests\\LetsCook.Tests.csproj": {}
+    "C:\\Users\\jfeli\\source\\repos\\sa-it2030sp25-final-project-group-5.2\\LetsCook.Tests\\LetsCook.Tests.csproj": {}
   },
   "projects": {
-    "C:\\Users\\oshag\\source\\repos\\sa-it2030sp25-final-project-group-5\\LetsCook.Tests\\LetsCook.Tests.csproj": {
+    "C:\\Users\\jfeli\\source\\repos\\sa-it2030sp25-final-project-group-5.2\\LetsCook.Tests\\LetsCook.Tests.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\oshag\\source\\repos\\sa-it2030sp25-final-project-group-5\\LetsCook.Tests\\LetsCook.Tests.csproj",
+        "projectUniqueName": "C:\\Users\\jfeli\\source\\repos\\sa-it2030sp25-final-project-group-5.2\\LetsCook.Tests\\LetsCook.Tests.csproj",
         "projectName": "LetsCook.Tests",
-        "projectPath": "C:\\Users\\oshag\\source\\repos\\sa-it2030sp25-final-project-group-5\\LetsCook.Tests\\LetsCook.Tests.csproj",
-        "packagesPath": "C:\\Users\\oshag\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\oshag\\source\\repos\\sa-it2030sp25-final-project-group-5\\LetsCook.Tests\\obj\\",
+        "projectPath": "C:\\Users\\jfeli\\source\\repos\\sa-it2030sp25-final-project-group-5.2\\LetsCook.Tests\\LetsCook.Tests.csproj",
+        "packagesPath": "C:\\Users\\jfeli\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\jfeli\\source\\repos\\sa-it2030sp25-final-project-group-5.2\\LetsCook.Tests\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\oshag\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\jfeli\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -31,7 +31,11 @@
         "frameworks": {
           "net8.0": {
             "targetAlias": "net8.0",
-            "projectReferences": {}
+            "projectReferences": {
+              "C:\\Users\\jfeli\\source\\repos\\sa-it2030sp25-final-project-group-5.2\\LetsCook\\LetsCook.csproj": {
+                "projectPath": "C:\\Users\\jfeli\\source\\repos\\sa-it2030sp25-final-project-group-5.2\\LetsCook\\LetsCook.csproj"
+              }
+            }
           }
         },
         "warningProperties": {
@@ -79,6 +83,94 @@
           "assetTargetFallback": true,
           "warn": true,
           "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.102/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\jfeli\\source\\repos\\sa-it2030sp25-final-project-group-5.2\\LetsCook\\LetsCook.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\jfeli\\source\\repos\\sa-it2030sp25-final-project-group-5.2\\LetsCook\\LetsCook.csproj",
+        "projectName": "LetsCook",
+        "projectPath": "C:\\Users\\jfeli\\source\\repos\\sa-it2030sp25-final-project-group-5.2\\LetsCook\\LetsCook.csproj",
+        "packagesPath": "C:\\Users\\jfeli\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\jfeli\\source\\repos\\sa-it2030sp25-final-project-group-5.2\\LetsCook\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\jfeli\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.100"
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "Microsoft.EntityFrameworkCore": {
+              "target": "Package",
+              "version": "[9.0.4, )"
+            },
+            "Microsoft.EntityFrameworkCore.Design": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[9.0.4, )"
+            },
+            "Microsoft.EntityFrameworkCore.InMemory": {
+              "target": "Package",
+              "version": "[9.0.4, )"
+            },
+            "Microsoft.EntityFrameworkCore.Sqlite": {
+              "target": "Package",
+              "version": "[9.0.4, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.AspNetCore.App": {
+              "privateAssets": "none"
+            },
             "Microsoft.NETCore.App": {
               "privateAssets": "all"
             }
