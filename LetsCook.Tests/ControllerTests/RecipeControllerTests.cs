@@ -92,5 +92,23 @@ namespace LetsCook.Tests.ControllerTests
             var viewResult = Assert.IsType<ViewResult>(result);
             Assert.IsType<Recipe>(viewResult.Model);
         }
+        [Fact]
+        public async Task CreateReturnsWithIngredients()
+        {
+            var context = GetDbContext();
+            context.Ingredients.AddRange(
+                new Ingredient { Name = "Salt" },
+                new Ingredient { Name = "Pepper" });
+            context.SaveChanges();
+
+            var controller = new RecipeController(context);
+
+            var result = await controller.Create();
+
+            var viewResult = Assert.IsType<ViewResult>(result);
+            Assert.True(controller.ViewBag.Ingredients is List<Ingredient>);
+            var ingredients = controller.ViewBag.Ingredients as List<Ingredient>;
+            Assert.Equal(2, ingredients.Count);
+        }
     }
 }

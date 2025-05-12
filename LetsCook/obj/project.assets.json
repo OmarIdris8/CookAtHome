@@ -3221,23 +3221,23 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\oshag\\.nuget\\packages\\": {},
+    "C:\\Users\\jfeli\\.nuget\\packages\\": {},
     "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\oshag\\Source\\Repos\\sa-it2030sp25-final-project-group-5-done\\LetsCook\\LetsCook.csproj",
+      "projectUniqueName": "C:\\Users\\jfeli\\Source\\Repos\\sa-it2030sp25-final-project-group-5.5\\LetsCook\\LetsCook.csproj",
       "projectName": "LetsCook",
-      "projectPath": "C:\\Users\\oshag\\Source\\Repos\\sa-it2030sp25-final-project-group-5-done\\LetsCook\\LetsCook.csproj",
-      "packagesPath": "C:\\Users\\oshag\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\oshag\\Source\\Repos\\sa-it2030sp25-final-project-group-5-done\\LetsCook\\obj\\",
+      "projectPath": "C:\\Users\\jfeli\\Source\\Repos\\sa-it2030sp25-final-project-group-5.5\\LetsCook\\LetsCook.csproj",
+      "packagesPath": "C:\\Users\\jfeli\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\jfeli\\Source\\Repos\\sa-it2030sp25-final-project-group-5.5\\LetsCook\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\Users\\oshag\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\jfeli\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],

@@ -35,11 +35,14 @@ namespace LetsCook.Controllers
             var recipes = await _context.Recipes
             .Include(r => r.IngredientRecipes)
             .ThenInclude(ir => ir.Ingredient)
-            .Where(r => selectedIngredients.All(id =>
-            r.IngredientRecipes.Any(ir => ir.IngredientId == id)))
             .ToListAsync();
 
-            return View("FilteredResults", recipes);
+            var filteredRecipes = recipes
+            .Where(r => selectedIngredients.All(id =>
+            r.IngredientRecipes.Any(ir => ir.IngredientId == id)))
+            .ToList();
+
+            return View("FilteredResults", filteredRecipes);
         }
     }
 }
