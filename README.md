@@ -1,1 +1,7 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/FCyenk3d)
+// Cook at Home 
+// Website idea is to let the user create their own personal cookbook.
+// * add ingredients that you have in your home already
+// * add recipes that you are familiar with and the required steps (could make option to save from other sites)
+// * filter through ingredients to reveal recipes that use them
+// The idea is if you aren't sure what to cook, but know what's in your fridge than you can filter through options,
+// but also save recipes as you go so you don't forget and it's easy to have it all in one place.
