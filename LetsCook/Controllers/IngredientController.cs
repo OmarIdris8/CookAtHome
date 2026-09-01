@@ -1,4 +1,5 @@
 using LetsCook.Data;
+using LetsCook.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System;
@@ -19,13 +20,27 @@ namespace LetsCook.Controllers
 
         public async Task<IActionResult> Index()
         {
-            var ingredients = await _context.Ingredients.ToListAsync();
+            var ingredients = await _context.Ingredients
+                .OrderBy(i => i.Name)
+                .ToListAsync();
+
             return View(ingredients);
         }
 
         public async Task<IActionResult> Search()
         {
-            var ingredients = await _context.Ingredients.ToListAsync();
+            var ingredients = await _context.Ingredients
+                .OrderBy(i => i.Name)
+                .ToListAsync();
+
+            return View(ingredients);
+        }
+        public IActionResult Ingredients()
+        {
+            var ingredients = _context.Ingredients
+                .OrderBy(i => i.Name)
+                .ToList();
+
             return View(ingredients);
         }
 
@@ -44,5 +59,18 @@ namespace LetsCook.Controllers
 
             return View("FilteredResults", filteredRecipes);
         }
+
+        public async Task<IActionResult> ByIngredient(int id)
+        {
+            var recipes = await _context.Recipes
+                .Include(r => r.IngredientRecipes)
+                .ThenInclude (ir => ir.Ingredient)
+                .Where(r => r.IngredientRecipes.Any(ir => ir.IngredientId == id))
+                .ToListAsync();
+
+            return View("FilteredResults", recipes);
+        }
+
+        
     }
 }

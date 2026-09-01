@@ -4,9 +4,11 @@
 
 <h4>Ingredients</h4>
 <ul>
-    @foreach (var ir in Model.IngredientRecipes)
+    @foreach (var ir in Model.IngredientRecipes.OrderBy(ir => ir.Ingredient.Name))
     {
+
         <li>@ir.Ingredient.Name</li>
+
     }
 </ul>
 

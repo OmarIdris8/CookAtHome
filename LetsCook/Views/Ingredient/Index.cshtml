@@ -1,14 +1,17 @@
 @model List<LetsCook.Models.Ingredient>
 
 <h2>All Ingredients</h2>
-<ul>
+<form asp-action="FilterRecipes" method="post">
     @foreach (var ingredient in Model)
     {
-        <li>@ingredient.Name</li>
+        <div>
+            <input type="checkbox" name="selectedIngredients" value="@ingredient.Id" />
+            <label>@ingredient.Name</label>
+        </div>
     }
-</ul>
-<div>
-    <a asp-controller="Ingredient" asp-action="Search" class="btn btn-link">
+
+    <button type="submit" class="btn btn-primary">
         Search Recipes
-    </a>
-</div>
+    </button>
+</form>
+
