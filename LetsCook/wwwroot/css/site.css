@@ -18,5 +18,73 @@ html {
 }
 
 body {
-  margin-bottom: 60px;
+    margin-bottom: 60px;
+
+
+    /* Dark theme */
+    background-color: #5E3023;
+    color: #f5f5f5;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #895737 !important;
+}
+
+.navbar-brand,
+.nav-link {
+    color: #DAB49D!important;
+}
+
+    .nav-link:hover {
+        color: #ff9f43 !important;
+    }
+
+/* Links */
+a {
+    color: #ff9f43;
+}
+
+    a:hover {
+        color: #ffc078;
+    }
+
+/* Cards */
+.card {
+    background-color: #1e1e1e;
+    color: #f5f5f5;
+    border: 1px solid #333;
+}
+
+.card-title {
+    color: #ffffff;
+}
+
+.card-text {
+    color: #cccccc;
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: #F3E9DC;
+    border-color: #F3E9DC;
+    color: #121212;
+}
+
+    .btn-primary:hover {
+        background-color: #C08552;
+        border-color: #ffc078;
+        color: #121212;
+    }
+
+/* Footer */
+footer {
+    background-color: #1c1c1c;
+    color: #aaa;
+}
+
+.recipe-step {
+    margin-bottom: 15px;
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
 }

@@ -15,22 +15,61 @@ public class RecipeController : Controller
         _context = context;
     }
 
-    [HttpGet]
-    public async Task<IActionResult> Create()
+    [HttpPost]
+    public async Task<IActionResult> Create(
+    Recipe recipe,
+    List<int> selectedIngredients,
+    List<string> NewIngredientNames)
     {
-        var ingredients = await _context.Ingredients.ToListAsync();
-        ViewBag.Ingredients = ingredients;
-        return View();
-    }
+        selectedIngredients ??= new List<int>();
+        NewIngredientNames ??= new List<string>();
+        if (ModelState.IsValid)
+        {
+            // Make sure the list isn't null
+            NewIngredientNames ??= new List<string>();
 
-    public async Task<IActionResult> Edit(int id)
-    {
-        var recipe = await _context.Recipes
-            .Include(r => r.IngredientRecipes)
-            .FirstOrDefaultAsync(r => r.Id == id);
+            foreach (var ingredientName in NewIngredientNames)
+            {
+                if (string.IsNullOrWhiteSpace(ingredientName))
+                    continue;
 
-        if (recipe == null)
-            return NotFound();
+                var trimmedName = ingredientName.Trim();
+
+                var existingIngredient = await _context.Ingredients
+                    .FirstOrDefaultAsync(i =>
+                        i.Name.ToLower() == trimmedName.ToLower());
+
+                if (existingIngredient != null)
+                {
+                    selectedIngredients.Add(existingIngredient.Id);
+                }
+                else
+                {
+                    var newIngredient = new Ingredient
+                    {
+                        Name = trimmedName
+                    };
+
+                    _context.Ingredients.Add(newIngredient);
+                    await _context.SaveChangesAsync();
+
+                    selectedIngredients.Add(newIngredient.Id);
+                }
+            }
+
+            recipe.IngredientRecipes = selectedIngredients
+                .Select(id => new IngredientRecipe
+                {
+                    IngredientId = id
+                })
+                .ToList();
+
+            _context.Recipes.Add(recipe);
+
+            await _context.SaveChangesAsync();
+
+            return RedirectToAction("Index");
+        }
 
         ViewBag.Ingredients = await _context.Ingredients.ToListAsync();
 
@@ -38,12 +77,11 @@ public class RecipeController : Controller
     }
 
     [HttpPost]
-
     public async Task<IActionResult> Edit(
-    int id,
-    Recipe recipe,
-    List<int> selectedIngredients,
-    string NewIngredientName)
+     int id,
+     Recipe recipe,
+     List<int> selectedIngredients,
+     List<string> NewIngredientNames)
     {
         if (id != recipe.Id)
             return NotFound();
@@ -69,10 +107,18 @@ public class RecipeController : Controller
         recipeToUpdate.IngredientRecipes.Clear();
 
         // Handle new ingredient (same logic as Create)
-        if (!string.IsNullOrWhiteSpace(NewIngredientName))
+        NewIngredientNames ??= new List<string>();
+
+        foreach (var ingredientName in NewIngredientNames)
         {
+            if (string.IsNullOrWhiteSpace(ingredientName))
+                continue;
+
+            var trimmedName = ingredientName.Trim();
+
             var existingIngredient = await _context.Ingredients
-                .FirstOrDefaultAsync(i => i.Name.ToLower() == NewIngredientName.ToLower());
+                .FirstOrDefaultAsync(i =>
+                    i.Name.ToLower() == trimmedName.ToLower());
 
             if (existingIngredient != null)
             {
@@ -82,7 +128,7 @@ public class RecipeController : Controller
             {
                 var newIngredient = new Ingredient
                 {
-                    Name = NewIngredientName.Trim()
+                    Name = trimmedName
                 };
 
                 _context.Ingredients.Add(newIngredient);

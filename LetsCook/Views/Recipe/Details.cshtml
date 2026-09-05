@@ -13,6 +13,15 @@
 </ul>
 
 <h4>Instructions</h4>
-<p>@Model.Instructions</p>
+
+<div class="recipe-instructions">
+    @foreach (var step in Model.Instructions.Split('\n', StringSplitOptions.RemoveEmptyEntries))
+    {
+        <div class="recipe-step">
+            @step.Trim()
+        </div>
+    }
+</div>
+
 
 <a asp-action="Index">Back to List</a>
