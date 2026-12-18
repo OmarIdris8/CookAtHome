@@ -3,8 +3,7 @@
     var ingredients = ViewBag.Ingredients as List<Ingredient>;
 }
 
-<h2>Add New Recipe</h2>
-
+<h1>Add New Recipe!</h1>
 <form asp-action="Create" method="post">
     <div>
         <label asp-for="Name" class="form-label">Recipe Name</label>
@@ -30,6 +29,23 @@
     <input asp-for="Instructions" type="hidden" id="instructions" />
 </div>
 
+    <div class="mt-3">
+        <label>Add new ingredients (optional)</label>
+
+        <div id="newIngredients">
+            <input type="text"
+                   name="NewIngredientNames"
+                   class="form-control mb-2"
+                   placeholder="Enter an ingredient..." />
+        </div>
+
+        <button type="button"
+                id="addIngredient"
+                class="btn btn-secondary">
+            + Add Another Ingredient
+        </button>
+    </div>
+
     <div>
         <label>Ingredients</label><br />
         @foreach (var ingredient in ingredients)
@@ -39,22 +55,6 @@
         }
     </div>
 
-    <div class="mt-3">
-    <label>Add new ingredients (optional)</label>
-
-    <div id="newIngredients">
-        <input type="text"
-               name="NewIngredientNames"
-               class="form-control mb-2"
-               placeholder="Enter an ingredient..." />
-    </div>
-
-    <button type="button"
-            id="addIngredient"
-            class="btn btn-secondary">
-        + Add Another Ingredient
-    </button>
-</div>
 
     <button type="submit">Add Recipe</button>
 </form>

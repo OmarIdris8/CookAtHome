@@ -88,3 +88,122 @@ footer {
     padding: 10px;
     border-bottom: 1px solid #ddd;
 }
+
+/* =========================
+   BIG Appetite Homepage
+   ========================= */
+
+.home-hero {
+    background-color: #FFF4DE;
+    color: #242420;
+    padding: 60px 40px;
+    border: 3px solid #242420;
+    border-radius: 20px;
+    box-shadow: 8px 8px 0px #242420;
+    margin-top: 30px;
+}
+
+.hero-label {
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.hero-title {
+    font-size: clamp(3rem, 9vw, 6rem);
+    font-weight: 900;
+    letter-spacing: -3px;
+    color: #E74732;
+    line-height: 1;
+    margin: 20px 0;
+}
+
+.hero-subtitle {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.hero-description {
+    font-size: 18px;
+    max-width: 550px;
+    line-height: 1.6;
+    margin-top: 25px;
+}
+
+.hero-tagline {
+    font-size: 16px;
+    margin-top: 35px;
+    font-style: italic;
+}
+
+/* Homepage Navigation */
+
+.home-menu {
+    margin-top: 45px;
+    margin-bottom: 40px;
+}
+
+.menu-heading {
+    color: #FFF4DE;
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 25px;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.menu-card {
+    display: block;
+    padding: 30px;
+    border: 3px solid #242420;
+    border-radius: 15px;
+    box-shadow: 6px 6px 0 #242420;
+    color: #242420;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.recipe-card {
+    background-color: #E8B44F;
+}
+
+.pantry-card {
+    background-color: #B9C894;
+}
+
+.add-card {
+    background-color: #E7A18B;
+}
+
+.menu-icon {
+    font-size: 40px;
+}
+
+.menu-card h3 {
+    font-weight: 800;
+    margin-top: 15px;
+}
+
+.menu-card:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 10px 10px 0 #242420;
+    color: #242420;
+}
+
+.menu-card:active {
+    transform: translate(6px, 6px);
+    box-shadow: 0 0 0 #242420;
+}
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+}

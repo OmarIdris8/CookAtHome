@@ -1143,3 +1143,11 @@ C:\Users\oshag\source\repos\omarfood\LetsCook\obj\Debug\net8.0\refint\LetsCook.d
 C:\Users\oshag\source\repos\omarfood\LetsCook\obj\Debug\net8.0\LetsCook.pdb
 C:\Users\oshag\source\repos\omarfood\LetsCook\obj\Debug\net8.0\LetsCook.genruntimeconfig.cache
 C:\Users\oshag\source\repos\omarfood\LetsCook\obj\Debug\net8.0\ref\LetsCook.dll
+C:\Users\oshag\source\repos\omarfood\LetsCook\bin\Debug\net8.0\LetsCook.runtimeconfig.dev.json
+C:\Users\oshag\source\repos\omarfood\LetsCook\obj\Debug\net8.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.lib.module.js
+C:\Users\oshag\source\repos\omarfood\LetsCook\obj\Debug\net8.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.js
+C:\Users\oshag\source\repos\omarfood\LetsCook\obj\Debug\net8.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.Config.js
+C:\Users\oshag\source\repos\omarfood\LetsCook\obj\Debug\net8.0\HotReload\browser-tools-key.public.json
+C:\Users\oshag\source\repos\omarfood\LetsCook\obj\Debug\net8.0\HotReload\browser-tools-key.private.json
+C:\Users\oshag\source\repos\omarfood\LetsCook\obj\Debug\net8.0\jsmodules\jsmodules.build.manifest.json
+C:\Users\oshag\source\repos\omarfood\LetsCook\obj\Debug\net8.0\scopedcss\scopedcss.cache

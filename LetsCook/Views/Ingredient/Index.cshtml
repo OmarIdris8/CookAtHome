@@ -1,6 +1,7 @@
 @model List<LetsCook.Models.Ingredient>
 
-<h2>All Ingredients</h2>
+<h2>Check off the ingredients you want to use, search by protein, vegetables, and more!</h2>
+<h3 class="mt-3">All Ingredients</h3>
 <form asp-action="FilterRecipes" method="post">
     @foreach (var ingredient in Model)
     {
