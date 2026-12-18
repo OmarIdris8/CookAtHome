@@ -207,3 +207,1004 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+
+
+
+
+/* =========================
+   RECIPE BOOK PAGE
+   ========================= */
+
+
+
+.recipe-header {
+    background: #FFF4DE;
+    color: #242420;
+    border: 3px solid #242420;
+    box-shadow: 8px 8px 0 #242420;
+    padding: 30px;
+    margin: 30px 0;
+}
+
+.recipe-label {
+    color: #E74732;
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.recipe-header h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 900;
+    letter-spacing: -2px;
+    line-height: 1;
+    margin: 15px 0;
+}
+
+.recipe-header-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+    font-weight: 700;
+}
+
+.recipe-add-btn {
+    background: #E74732;
+    color: #FFFFFF;
+    border: 3px solid #242420;
+    padding: 12px 20px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 4px 4px 0 #242420;
+    transition: 0.15s ease;
+}
+
+    .recipe-add-btn:hover {
+        background: #E8B44F;
+        color: #242420;
+        transform: translate(-2px, -2px);
+        box-shadow: 6px 6px 0 #242420;
+    }
+
+
+/* Recipe card layout */
+
+.recipe-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin: 35px 0;
+}
+
+.recipe-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 180px;
+    padding: 25px;
+    background: #B9C894;
+    color: #242420;
+    border: 3px solid #242420;
+    box-shadow: 6px 6px 0 #242420;
+    text-decoration: none;
+    transition: 0.15s ease;
+}
+
+    /* Alternate card colors */
+
+    .recipe-card:nth-child(3n + 2) {
+        background: #E8B44F;
+    }
+
+    .recipe-card:nth-child(3n + 3) {
+        background: #E7A18B;
+    }
+
+    .recipe-card h2 {
+        font-size: 1.8rem;
+        font-weight: 800;
+        overflow-wrap: anywhere;
+        margin: 20px 0;
+    }
+
+.recipe-number {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.recipe-card-link {
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+
+/* Interactive effects */
+
+.recipe-card:hover {
+    color: #242420;
+    transform: translate(-4px, -4px);
+    box-shadow: 10px 10px 0 #242420;
+}
+
+.recipe-card:active {
+    transform: translate(6px, 6px);
+    box-shadow: none;
+}
+
+.recipe-card:focus-visible,
+.recipe-add-btn:focus-visible {
+    outline: 3px solid #FFF4DE;
+    outline-offset: 5px;
+}
+
+
+/* Responsive layout */
+
+@media (max-width: 992px) {
+    .recipe-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 576px) {
+    .recipe-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .recipe-header {
+        padding: 20px;
+    }
+}
+
+
+
+/* =========================
+   CREATE RECIPE PAGE
+   ========================= */
+
+
+
+.recipe-form {
+    margin: 35px 0;
+}
+
+.create-panel {
+    color: #242420;
+    border: 3px solid #242420;
+    box-shadow: 6px 6px 0 #242420;
+    padding: 30px;
+    margin-bottom: 25px;
+}
+
+    .create-panel h2 {
+        font-size: 2rem;
+        font-weight: 900;
+        letter-spacing: -1px;
+        margin: 12px 0;
+    }
+
+    .create-panel h3 {
+        font-size: 1.3rem;
+        font-weight: 800;
+    }
+
+.section-number {
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+
+/* Panel colors */
+
+.name-panel {
+    background: #FFF4DE;
+}
+
+.method-panel {
+    background: #E8B44F;
+}
+
+.ingredients-panel {
+    background: #B9C894;
+}
+
+.save-panel {
+    background: #E7A18B;
+}
+
+
+/* Two-column layout */
+
+.create-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+
+/* Form inputs */
+
+.recipe-form .form-control {
+    background: #FFF4DE;
+    color: #242420;
+    border: 2px solid #242420;
+    border-radius: 0;
+    padding: 12px;
+    font-size: 1rem;
+}
+
+    .recipe-form .form-control:focus {
+        background: #FFFFFF;
+        border-color: #242420;
+        box-shadow: 4px 4px 0 #242420;
+        outline: none;
+    }
+
+.recipe-form .form-label {
+    font-weight: 700;
+}
+
+.name-panel .form-control {
+    font-size: 1.2rem;
+}
+
+
+/* Instruction steps */
+
+.step {
+    margin-bottom: 20px;
+}
+
+.step-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #242420;
+    color: #FFF4DE;
+    width: 35px;
+    height: 35px;
+    font-weight: 800;
+}
+
+.step-input {
+    resize: vertical;
+    min-height: 100px;
+}
+
+
+/* Ingredient selection tiles */
+
+.ingredient-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.ingredient-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #FFF4DE;
+    color: #242420;
+    border: 2px solid #242420;
+    padding: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.15s ease;
+}
+
+    .ingredient-option input {
+        accent-color: #E74732;
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+        cursor: pointer;
+    }
+
+    .ingredient-option:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 3px 3px 0 #242420;
+    }
+
+    .ingredient-option:has(input:checked) {
+        background: #242420;
+        color: #FFF4DE;
+    }
+
+    .ingredient-option:focus-within {
+        outline: 2px solid #242420;
+        outline-offset: 3px;
+    }
+
+
+/* New ingredients */
+
+.new-ingredients-section {
+    border-top: 2px solid #242420;
+    padding-top: 25px;
+    margin-top: 25px;
+}
+
+
+/* Add step and ingredient buttons */
+
+.create-action-btn {
+    background: #242420;
+    color: #FFF4DE;
+    border: 2px solid #242420;
+    padding: 12px 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.15s ease;
+    margin-top: 10px;
+}
+
+    .create-action-btn:hover {
+        background: #FFF4DE;
+        color: #242420;
+        box-shadow: 4px 4px 0 #242420;
+        transform: translate(-2px, -2px);
+    }
+
+
+/* Save recipe section */
+
+.save-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.save-recipe-btn {
+    background: #E74732;
+    color: #FFFFFF;
+    border: 3px solid #242420;
+    box-shadow: 5px 5px 0 #242420;
+    padding: 18px 30px;
+    font-size: 1.2rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.15s ease;
+}
+
+    .save-recipe-btn:hover {
+        background: #FFF4DE;
+        color: #242420;
+        transform: translate(-3px, -3px);
+        box-shadow: 8px 8px 0 #242420;
+    }
+
+    .save-recipe-btn:active,
+    .create-action-btn:active {
+        transform: translate(3px, 3px);
+        box-shadow: none;
+    }
+
+.recipe-form button:focus-visible {
+    outline: 3px solid #242420;
+    outline-offset: 4px;
+}
+
+
+/* Mobile and tablet layout */
+
+@media (max-width: 992px) {
+    .create-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 576px) {
+    .create-panel {
+        padding: 20px;
+    }
+
+    .ingredient-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .save-recipe-btn {
+        width: 100%;
+    }
+}
+
+
+/* =========================
+   THE PANTRY PAGE
+   ========================= */
+
+.pantry-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    margin: 30px 0;
+}
+
+.pantry-stat {
+    color: #242420;
+    border: 3px solid #242420;
+    box-shadow: 6px 6px 0 #242420;
+    padding: 25px;
+}
+
+.total-stat {
+    background: #E8B44F;
+}
+
+.selected-stat {
+    background: #E7A18B;
+}
+
+.pantry-stat h2 {
+    font-size: 3.5rem;
+    font-weight: 900;
+    line-height: 1;
+    margin: 15px 0;
+}
+
+.pantry-stat p {
+    margin: 0;
+    font-weight: 600;
+}
+
+
+/* Pantry search bar */
+
+.pantry-search {
+    background: #FFF4DE;
+    color: #242420;
+    border: 3px solid #242420;
+    border-radius: 0;
+    padding: 15px;
+    font-size: 1.1rem;
+    margin: 20px 0;
+}
+
+    .pantry-search:focus {
+        background: #FFFFFF;
+        border-color: #242420;
+        box-shadow: 4px 4px 0 #242420;
+        outline: none;
+    }
+
+
+/* Search and selection toolbar */
+
+.pantry-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.pantry-clear-btn {
+    background: transparent;
+    color: #242420;
+    border: none;
+    font-weight: 800;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+    .pantry-clear-btn:hover {
+        color: #5E3023;
+    }
+
+
+/* Ingredient grid */
+
+.pantry-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.pantry-option {
+    min-height: 60px;
+}
+
+    .pantry-option span {
+        overflow-wrap: anywhere;
+    }
+
+    .pantry-option[hidden] {
+        display: none;
+    }
+
+
+/* Selected ingredient summary */
+
+.pantry-summary {
+    background: #FFF4DE;
+}
+
+.selected-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.ingredient-tag {
+    background: #E8B44F;
+    color: #242420;
+    border: 2px solid #242420;
+    box-shadow: 3px 3px 0 #242420;
+    padding: 8px 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.15s ease;
+}
+
+    .ingredient-tag:hover {
+        background: #E7A18B;
+        transform: translate(-2px, -2px);
+        box-shadow: 5px 5px 0 #242420;
+    }
+
+
+/* Find recipes button */
+
+.pantry-submit {
+    width: 100%;
+    margin-top: 15px;
+}
+
+    .pantry-submit:disabled {
+        background: #D4C9B8;
+        color: #625B52;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+    }
+
+
+/* Responsive layout */
+
+@media (max-width: 992px) {
+    .pantry-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .pantry-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .pantry-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pantry-stat {
+        padding: 15px;
+    }
+
+        .pantry-stat h2 {
+            font-size: 2.5rem;
+        }
+}
+
+
+
+
+/* =========================
+   MATCHING RECIPES PAGE
+   ========================= */
+
+.match-count {
+    display: inline-block;
+    background: #B9C894;
+    color: #242420;
+    border: 2px solid #242420;
+    padding: 10px 15px;
+    font-weight: 800;
+}
+
+
+/* Back to Pantry button */
+
+.back-pantry-btn {
+    display: inline-block;
+    background: #E8B44F;
+    color: #242420;
+    border: 3px solid #242420;
+    box-shadow: 4px 4px 0 #242420;
+    padding: 12px 20px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: 0.15s ease;
+}
+
+    .back-pantry-btn:hover {
+        background: #E7A18B;
+        color: #242420;
+        transform: translate(-2px, -2px);
+        box-shadow: 6px 6px 0 #242420;
+    }
+
+
+/* Empty search results */
+
+.no-matches-panel {
+    background: #E8B44F;
+    text-align: center;
+    padding: 50px 25px;
+}
+
+    .no-matches-panel h2 {
+        font-size: 2.8rem;
+        margin: 20px 0;
+    }
+
+    .no-matches-panel .back-pantry-btn {
+        margin-top: 20px;
+    }
+
+
+/* Explore more recipes */
+
+.results-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    background: #E7A18B;
+    color: #242420;
+    border: 3px solid #242420;
+    box-shadow: 6px 6px 0 #242420;
+    padding: 25px;
+    margin: 35px 0;
+    text-decoration: none;
+    transition: 0.15s ease;
+}
+
+    .results-footer h2 {
+        font-size: 1.6rem;
+        font-weight: 900;
+    }
+
+    .results-footer p {
+        margin: 0;
+    }
+
+.results-arrow {
+    font-size: 2.5rem;
+    font-weight: 800;
+}
+
+.results-footer:hover {
+    color: #242420;
+    background: #FFF4DE;
+    transform: translate(-3px, -3px);
+    box-shadow: 9px 9px 0 #242420;
+}
+
+.back-pantry-btn:focus-visible,
+.results-footer:focus-visible {
+    outline: 3px solid #242420;
+    outline-offset: 4px;
+}
+
+
+
+/* =========================
+   RECIPE DETAILS PAGE
+   ========================= */
+
+.recipe-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.recipe-meta-item {
+    background: #B9C894;
+    color: #242420;
+    border: 2px solid #242420;
+    padding: 8px 15px;
+    font-weight: 800;
+}
+
+
+/* Cookbook layout */
+
+.details-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 25px;
+    align-items: start;
+    margin-top: 35px;
+}
+
+.details-ingredients {
+    background: #B9C894;
+}
+
+.details-method {
+    background: #FFF4DE;
+}
+
+
+/* Ingredient checklist */
+
+.cooking-ingredients {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.cooking-ingredient:has(input:checked) span {
+    text-decoration: line-through;
+}
+
+
+/* Cooking instructions */
+
+.cooking-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.cooking-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    position: relative;
+    background: #FFF4DE;
+    border: 2px solid #242420;
+    padding: 20px;
+    cursor: pointer;
+    transition: 0.15s ease;
+}
+
+    .cooking-step:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 4px 4px 0 #242420;
+    }
+
+.cooking-step-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #E8B44F;
+    color: #242420;
+    border: 2px solid #242420;
+    width: 42px;
+    height: 42px;
+    font-size: 1.1rem;
+    font-weight: 900;
+}
+
+.cooking-step-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+    .cooking-step-content strong {
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+.cooking-step-text {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+
+/* Accessible cooking step checkbox */
+
+.step-check {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.cooking-step:focus-within {
+    outline: 3px solid #242420;
+    outline-offset: 4px;
+}
+
+
+/* Completed cooking steps */
+
+.cooking-step:has(.step-check:checked) {
+    background: #B9C894;
+}
+
+    .cooking-step:has(.step-check:checked)
+    .cooking-step-number {
+        background: #242420;
+        color: #FFF4DE;
+        font-size: 0;
+    }
+
+        .cooking-step:has(.step-check:checked)
+        .cooking-step-number::after {
+            content: "✓";
+            font-size: 1.3rem;
+        }
+
+    .cooking-step:has(.step-check:checked)
+    .cooking-step-text {
+        text-decoration: line-through;
+    }
+
+
+/* Progress indicators */
+
+.cooking-progress {
+    margin-top: 30px;
+}
+
+    .cooking-progress p {
+        font-size: 0.9rem;
+        font-weight: 800;
+        margin-bottom: 8px;
+    }
+
+.cooking-progress-track {
+    height: 14px;
+    background: #FFF4DE;
+    border: 2px solid #242420;
+    overflow: hidden;
+}
+
+.cooking-progress-fill {
+    height: 100%;
+    width: 0;
+    background: #E74732;
+    transition: width 0.3s ease;
+}
+
+
+/* Recipe completion message */
+
+.recipe-complete {
+    background: #E8B44F;
+    border: 3px solid #242420;
+    box-shadow: 4px 4px 0 #242420;
+    padding: 25px;
+    text-align: center;
+    margin-top: 25px;
+}
+
+    .recipe-complete h3 {
+        font-size: 2rem;
+        font-weight: 900;
+    }
+
+    .recipe-complete p {
+        margin-bottom: 0;
+    }
+
+
+/* Footer */
+
+.bon-appetit-panel {
+    background: #E7A18B;
+    text-align: center;
+    padding: 35px;
+}
+
+    .bon-appetit-panel h2 {
+        font-size: 3rem;
+        font-weight: 900;
+    }
+
+.details-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 30px 0;
+}
+
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cooking-step {
+        padding: 15px;
+    }
+
+    .details-actions {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+
+/* Printer-friendly recipe */
+
+@media print {
+
+    body {
+        background: white !important;
+        color: black !important;
+    }
+
+    header,
+    nav,
+    footer,
+    .details-actions,
+    .recipe-header .back-pantry-btn,
+    .cooking-progress,
+    .recipe-complete,
+    .bon-appetit-panel {
+        display: none !important;
+    }
+
+    .recipe-header,
+    .create-panel,
+    .cooking-step,
+    .cooking-ingredient,
+    .recipe-meta-item,
+    .cooking-step-number {
+        background: white !important;
+        color: black !important;
+        box-shadow: none !important;
+    }
+
+    .details-grid {
+        display: block;
+    }
+
+    .cooking-step,
+    .cooking-ingredient {
+        break-inside: avoid;
+        transform: none !important;
+    }
+
+        .cooking-step-text,
+        .cooking-ingredient span {
+            text-decoration: none !important;
+        }
+
+    .cooking-step-number {
+        font-size: 1rem !important;
+    }
+
+        .cooking-step-number::after {
+            display: none !important;
+        }
+
+    .ingredient-check {
+        display: none;
+    }
+}

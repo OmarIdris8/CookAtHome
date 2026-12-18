@@ -1,13 +1,54 @@
-@model List<Recipe>
+@model IEnumerable<LetsCook.Models.Recipe>
 
-<h2>List of all saved recipes</h2>
-<ul>
+@{
+    ViewData["Title"] = "The Recipe Book";
+    int recipeNumber = 0;
+}
+
+<section class="recipe-header">
+
+    <p class="recipe-label">BIG APPETITE! / THE COLLECTION</p>
+
+    <h1>My Recipe Book.</h1>
+
+    <p>Good food deserves to be remembered.</p>
+
+    <div class="recipe-header-bottom">
+
+        <span>@Model.Count() saved recipes</span>
+
+        <a asp-controller="Recipe"
+           asp-action="Create"
+           class="recipe-add-btn">
+            + Add a Recipe
+        </a>
+
+    </div>
+
+</section>
+
+<section class="recipe-grid">
+
     @foreach (var recipe in Model)
     {
-        <li>
-            <a asp-action="Details" asp-route-id="@recipe.Id">@recipe.Name</a>
-           
-        </li>
+        recipeNumber++;
+
+        <a asp-controller="Recipe"
+           asp-action="Details"
+           asp-route-id="@recipe.Id"
+           class="recipe-card">
+
+            <span class="recipe-number">
+                RECIPE / @recipeNumber.ToString("D2")
+            </span>
+
+            <h2>@recipe.Name</h2>
+
+            <span class="recipe-card-link">
+                View recipe ↗
+            </span>
+
+        </a>
     }
-</ul>
-<a asp-action="Create" class="btn btn-primary">Add New Recipe</a>
+
+</section>

@@ -1,27 +1,331 @@
 @model Recipe
 
-<h2>@Model.Name</h2>
+@{
+    ViewData["Title"] = Model.Name;
 
-<h4>Ingredients</h4>
-<ul>
-    @foreach (var ir in Model.IngredientRecipes.OrderBy(ir => ir.Ingredient.Name))
-    {
+    var ingredients = Model.IngredientRecipes
+        .OrderBy(ir => ir.Ingredient.Name)
+        .ToList();
 
-        <li>@ir.Ingredient.Name</li>
+    var steps = (Model.Instructions ?? "")
+        .Split('\n', StringSplitOptions.RemoveEmptyEntries)
+        .Where(s => !string.IsNullOrWhiteSpace(s))
+        .ToList();
 
-    }
-</ul>
+    int stepNumber = 0;
+}
 
-<h4>Instructions</h4>
+<section class="recipe-header">
 
-<div class="recipe-instructions">
-    @foreach (var step in Model.Instructions.Split('\n', StringSplitOptions.RemoveEmptyEntries))
-    {
-        <div class="recipe-step">
-            @step.Trim()
+    <p class="recipe-label">
+        BIG APPETITE! / THE RECIPE BOOK
+    </p>
+
+    <h1>@Model.Name</h1>
+
+    <p>Good food. Good mood. Big appetite.</p>
+
+    <div class="recipe-header-bottom">
+
+        <div class="recipe-meta">
+
+            <span class="recipe-meta-item">
+                @ingredients.Count Ingredients
+            </span>
+
+            <span class="recipe-meta-item">
+                @steps.Count Steps
+            </span>
+
         </div>
-    }
+
+        <a asp-action="Edit"
+           asp-route-id="@Model.Id"
+           class="back-pantry-btn">
+            Edit Recipe
+        </a>
+
+    </div>
+
+</section>
+
+
+<div class="details-grid">
+
+    <!-- INGREDIENT CHECKLIST -->
+
+    <section class="create-panel details-ingredients">
+
+        <span class="section-number">
+            01 / THE GOOD STUFF
+        </span>
+
+        <h2>Ingredients.</h2>
+
+        <p>Gather everything you need.</p>
+
+        <div class="cooking-ingredients">
+
+            @foreach (var ir in ingredients)
+            {
+                <label class="ingredient-option cooking-ingredient">
+
+                    <input type="checkbox"
+                           class="ingredient-check" />
+
+                    <span>@ir.Ingredient.Name</span>
+
+                </label>
+            }
+
+        </div>
+
+        <div class="cooking-progress">
+
+            <p id="ingredientProgressText">
+                0 of @ingredients.Count ingredients ready
+            </p>
+
+            <div class="cooking-progress-track">
+
+                <div id="ingredientProgressBar"
+                     class="cooking-progress-fill">
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- COOKING INSTRUCTIONS -->
+
+    <section class="create-panel details-method">
+
+        <span class="section-number">
+            02 / THE METHOD
+        </span>
+
+        <h2>Let's get cooking.</h2>
+
+        <p>One delicious step at a time.</p>
+
+        <div class="cooking-steps">
+
+            @foreach (var step in steps)
+            {
+                stepNumber++;
+
+                var cleanStep =
+                    System.Text.RegularExpressions.Regex.Replace(
+                        step.Trim(),
+                        @"^\d+\.\s*",
+                        ""
+                    );
+
+                <label class="cooking-step">
+
+                    <input type="checkbox"
+                           class="step-check" />
+
+                    <span class="cooking-step-number">
+                        @stepNumber.ToString("D2")
+                    </span>
+
+                    <span class="cooking-step-content">
+
+                        <strong>Step @stepNumber</strong>
+
+                        <span class="cooking-step-text">
+                            @cleanStep
+                        </span>
+
+                    </span>
+
+                </label>
+            }
+
+        </div>
+
+        <div class="cooking-progress">
+
+            <p id="stepProgressText">
+                0 of @steps.Count steps completed
+            </p>
+
+            <div class="cooking-progress-track">
+
+                <div id="stepProgressBar"
+                     class="cooking-progress-fill">
+                </div>
+
+            </div>
+
+        </div>
+
+        <div id="recipeComplete"
+             class="recipe-complete"
+             hidden>
+
+            <h3>You did it!</h3>
+
+            <p>Time to dig in. Bon Appétit!</p>
+
+        </div>
+
+    </section>
+
 </div>
 
 
-<a asp-action="Index">Back to List</a>
+<!-- RECIPE FOOTER -->
+
+<section class="create-panel bon-appetit-panel">
+
+    <h2>Bone Apple Tea!</h2>
+
+
+</section>
+
+
+<div class="details-actions">
+
+    <a asp-action="Index"
+       class="back-pantry-btn">
+        ← Recipe Book
+    </a>
+
+    <button type="button"
+            id="resetProgress"
+            class="back-pantry-btn">
+        Reset Progress
+    </button>
+
+    <button type="button"
+            id="printRecipe"
+            class="back-pantry-btn">
+        Print Recipe
+    </button>
+
+</div>
+
+
+<script>
+
+    const ingredientChecks =
+        document.querySelectorAll(".ingredient-check");
+
+    const stepChecks =
+        document.querySelectorAll(".step-check");
+
+
+    // UPDATE PROGRESS
+
+    function updateProgress(checks, textId, barId, message) {
+
+        const total = checks.length;
+
+        const completed = Array.from(checks)
+            .filter(check => check.checked).length;
+
+        const percentage =
+            total === 0 ? 0 : (completed / total) * 100;
+
+        document.getElementById(textId).textContent =
+            `${completed} of ${total} ${message}`;
+
+        document.getElementById(barId).style.width =
+            `${percentage}%`;
+
+        return total > 0 && completed === total;
+
+    }
+
+
+    // UPDATE INGREDIENT PROGRESS
+
+    function updateIngredients() {
+
+        updateProgress(
+            ingredientChecks,
+            "ingredientProgressText",
+            "ingredientProgressBar",
+            "ingredients ready"
+        );
+
+    }
+
+
+    // UPDATE COOKING PROGRESS
+
+    function updateSteps() {
+
+        const allComplete = updateProgress(
+            stepChecks,
+            "stepProgressText",
+            "stepProgressBar",
+            "steps completed"
+        );
+
+        document.getElementById("recipeComplete")
+            .hidden = !allComplete;
+
+    }
+
+
+    // CHECKBOX EVENT LISTENERS
+
+    ingredientChecks.forEach(check => {
+
+        check.addEventListener(
+            "change",
+            updateIngredients
+        );
+
+    });
+
+    stepChecks.forEach(check => {
+
+        check.addEventListener(
+            "change",
+            updateSteps
+        );
+
+    });
+
+
+    // RESET COOKING PROGRESS
+
+    document.getElementById("resetProgress")
+        .addEventListener("click", function () {
+
+            ingredientChecks.forEach(check => {
+                check.checked = false;
+            });
+
+            stepChecks.forEach(check => {
+                check.checked = false;
+            });
+
+            updateIngredients();
+            updateSteps();
+
+        });
+
+
+    // PRINT RECIPE
+
+    document.getElementById("printRecipe")
+        .addEventListener("click", function () {
+
+            window.print();
+
+        });
+
+
+    updateIngredients();
+    updateSteps();
+
+</script>
+

@@ -73,8 +73,8 @@ namespace LetsCook.Tests.ControllerTests
             var recipe = new Recipe { Name = "Test", Instructions = "Example" };
             var selectedIngredients = new List<int> { 1 };
 
-            var result = await controller.Create(recipe, selectedIngredients, null);
-
+            var result = await controller.Create(
+                recipe, new List<int>(), new List<string> { "Garlic" });
             var redirect = Assert.IsType<RedirectToActionResult>(result);
             Assert.Equal("Index", redirect.ActionName);
         }
@@ -87,8 +87,7 @@ namespace LetsCook.Tests.ControllerTests
             controller.ModelState.AddModelError("Name", "Required");
 
             var recipe = new Recipe();
-            var result = await controller.Create(recipe, new List<int>(), null);
-
+            var result = await controller.Create(recipe, new List<int>(), new List<string>());
             var viewResult = Assert.IsType<ViewResult>(result);
             Assert.IsType<Recipe>(viewResult.Model);
         }

@@ -1,21 +1,104 @@
-@model List<Recipe>
+@model IEnumerable<LetsCook.Models.Recipe>
 
-<h2>Matching Recipes</h2>
+@{
+    ViewData["Title"] = "Matching Recipes";
 
-@if (!Model.Any())
+    var recipes = Model.OrderBy(r => r.Name).ToList();
+}
+
+<section class="recipe-header">
+
+    <p class="recipe-label">
+        BIG APPETITE! 
+    </p>
+
+    <h1>There's Hope Yet!</h1>
+
+    <div class="recipe-header-bottom">
+
+        <span class="match-count">
+            @recipes.Count matching recipes
+        </span>
+
+        <a asp-controller="Ingredient"
+           asp-action="Index"
+           class="back-pantry-btn">
+            ← Back to Pantry
+        </a>
+
+    </div>
+
+</section>
+
+
+@if (recipes.Any())
 {
-    <p>No recipes match all selected ingredients.</p>
+    <section class="recipe-grid">
+
+        @foreach (var recipe in recipes)
+        {
+            <a asp-controller="Recipe"
+               asp-action="Details"
+               asp-route-id="@recipe.Id"
+               class="recipe-card">
+
+                <span class="recipe-number">
+                    ✓ IN STOCK
+                </span>
+
+                <h2>@recipe.Name</h2>
+
+                <span class="recipe-card-link">
+                    View recipe ↗
+                </span>
+
+            </a>
+        }
+
+    </section>
 }
 else
 {
-    <ul>
-        @foreach (var recipe in Model)
-        {
-            <li>
-                <a asp-controller="Recipe" asp-action="Details" asp-route-id="@recipe.Id">
-                    @recipe.Name
-                </a>
-            </li>
-        }
-    </ul>
+    <section class="create-panel no-matches-panel">
+
+        <span class="section-number">
+            NOTHING ON THE MENU
+        </span>
+
+        <h2>Well, that's a pickle!</h2>
+
+        <p>
+            We couldn't find any recipes matching
+            your selected ingredients.
+        </p>
+
+        <p>
+            Try a different combination and see
+            what comes up.
+        </p>
+
+        <a asp-controller="Ingredient"
+           asp-action="Index"
+           class="back-pantry-btn">
+            ← Try Again
+        </a>
+
+    </section>
 }
+
+
+<a asp-controller="Recipe"
+   asp-action="Index"
+   class="results-footer">
+
+    <div>
+
+        <h2>Still craving something else?</h2>
+
+        <p>Explore the entire Recipe Book.</p>
+
+    </div>
+
+    <span class="results-arrow">→</span>
+
+</a>

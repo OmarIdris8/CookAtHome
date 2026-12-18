@@ -1,113 +1,264 @@
 @model Recipe
+
 @{
-    var ingredients = ViewBag.Ingredients as List<Ingredient>;
+    ViewData["Title"] = "Add a Recipe";
+    var ingredients = ViewBag.Ingredients as List<Ingredient>
+        ?? new List<Ingredient>();
 }
 
-<h1>Add New Recipe!</h1>
-<form asp-action="Create" method="post">
-    <div>
-        <label asp-for="Name" class="form-label">Recipe Name</label>
-        <input asp-for="Name" class="form-control" />
+<section class="recipe-header">
+
+    <p class="recipe-label">
+        BIG APPETITE!
+    </p>
+
+    <h1>What's cooking?</h1>
+    <h2>Good Lookin</h2>
+
+    <p>Add to your cook book!</p>
+
+</section>
+
+<form asp-action="Create" method="post" id="recipeForm"
+      class="recipe-form">
+
+    <div asp-validation-summary="ModelOnly"
+         class="text-danger"></div>
+
+    <!-- SECTION 01: RECIPE NAME -->
+
+    <section class="create-panel name-panel">
+
+        <span class="section-number">01 / THE NAME</span>
+
+        <h2>Name your creation.</h2>
+
+        <label asp-for="Name" class="form-label">
+            Recipe Name
+        </label>
+
+        <input asp-for="Name"
+               class="form-control"
+               placeholder="Name that Dish!"
+               required />
+
+        <span asp-validation-for="Name"
+              class="text-danger"></span>
+
+    </section>
+
+    <div class="create-grid">
+
+        <!-- SECTION 02: INSTRUCTIONS -->
+
+        <section class="create-panel method-panel">
+
+            <span class="section-number">
+                02 / THE METHOD
+            </span>
+
+            <h2>Jesse, lets cook</h2>
+
+            <p>Break your recipe down, one step at a time, or whatever makes sense to you.</p>
+
+            <div id="steps">
+
+                <div class="step">
+
+                    <label class="step-label" for="step1">
+                        <span class="step-number">01</span>
+                        Step 1
+                    </label>
+
+                    <textarea id="step1"
+                              class="form-control step-input"
+                              rows="3"
+                              placeholder="Enter instructions for step 1..."></textarea>
+
+                </div>
+
+            </div>
+
+            <button type="button"
+                    id="addStep"
+                    class="create-action-btn">
+                + Add Another Step
+            </button>
+
+            <input asp-for="Instructions"
+                   type="hidden"
+                   id="instructions" />
+
+            <span asp-validation-for="Instructions"
+                  class="text-danger"></span>
+
+        </section>
+
+
+        <!-- SECTION 03: INGREDIENTS -->
+
+        <section class="create-panel ingredients-panel">
+
+            <span class="section-number">
+                03 / THE GOODS
+            </span>
+
+            <h2>Ingredients.</h2>
+
+            <p>What's going into your dish?</p>
+
+            <div class="ingredient-grid">
+
+                @foreach (var ingredient in ingredients)
+                {
+                    <label class="ingredient-option">
+
+                        <input type="checkbox"
+                               name="selectedIngredients"
+                               value="@ingredient.Id" />
+
+                        <span>@ingredient.Name</span>
+
+                    </label>
+                }
+
+            </div>
+
+            <div class="new-ingredients-section">
+
+                <h3>Missing an ingredient?</h3>
+
+                <p>Add something new to your pantry or fridge.</p>
+
+                <div id="newIngredients">
+
+                    <input type="text"
+                           name="NewIngredientNames"
+                           class="form-control mb-2"
+                           placeholder="Enter an ingredient..."
+                           aria-label="New ingredient" />
+
+                </div>
+
+                <button type="button"
+                        id="addIngredient"
+                        class="create-action-btn">
+                    + Add Another Ingredient
+                </button>
+
+            </div>
+
+        </section>
+
     </div>
 
-    <div>
-    <label class="form-label">Instructions</label>
 
-    <div id="steps">
-        <div class="step">
-            <label>Step 1</label>
-            <textarea class="form-control step-input"
-                      placeholder="Enter instructions for step 1..."></textarea>
-        </div>
-    </div>
+    <!-- SECTION 04: SAVE RECIPE -->
 
-    <button type="button" id="addStep" class="btn btn-secondary mt-2">
-        + Add Step
-    </button>
+    <section class="create-panel save-panel">
 
-    <!-- This is what gets submitted to Recipe.Instructions property -->
-    <input asp-for="Instructions" type="hidden" id="instructions" />
-</div>
+        <div>
 
-    <div class="mt-3">
-        <label>Add new ingredients (optional)</label>
+            <span class="section-number">
+                04 / BONE APPLE TEA!
+            </span>
 
-        <div id="newIngredients">
-            <input type="text"
-                   name="NewIngredientNames"
-                   class="form-control mb-2"
-                   placeholder="Enter an ingredient..." />
+            <h2>That's a recipe!</h2>
+
+            <p>Save it for next time.</p>
+
         </div>
 
-        <button type="button"
-                id="addIngredient"
-                class="btn btn-secondary">
-            + Add Another Ingredient
+        <button type="submit" class="save-recipe-btn">
+            Save Recipe ↗
         </button>
-    </div>
 
-    <div>
-        <label>Ingredients</label><br />
-        @foreach (var ingredient in ingredients)
-        {
-            <input type="checkbox" name="selectedIngredients" value="@ingredient.Id" />
-            @ingredient.Name <br />
-        }
-    </div>
+    </section>
 
-
-    <button type="submit">Add Recipe</button>
 </form>
 
-    <script>
+
+<script>
+
     let stepNumber = 1;
 
-    document.getElementById("addStep").addEventListener("click", function () {
+    document.getElementById("addStep")
+        .addEventListener("click", function () {
 
-        stepNumber++;
+            stepNumber++;
 
-        const stepDiv = document.createElement("div");
-        stepDiv.classList.add("step", "mt-3");
+            const stepDiv = document.createElement("div");
 
-        stepDiv.innerHTML = `
-            <label>Step ${stepNumber}</label>
-            <textarea class="form-control step-input"
-                      placeholder="Enter instructions for step ${stepNumber}..."></textarea>
-        `;
+            stepDiv.classList.add("step", "mt-3");
 
-        document.getElementById("steps").appendChild(stepDiv);
-    });
+            stepDiv.innerHTML = `
+                    <label class="step-label" for="step${stepNumber}">
+                        <span class="step-number">
+                            ${String(stepNumber).padStart(2, "0")}
+                        </span>
+                        Step ${stepNumber}
+                    </label>
 
-    document.querySelector("form").addEventListener("submit", function () {
+                    <textarea id="step${stepNumber}"
+                              class="form-control step-input"
+                              rows="3"
+                              placeholder="Enter instructions for step ${stepNumber}..."></textarea>
+                `;
 
-        const steps = document.querySelectorAll(".step-input");
+            document.getElementById("steps")
+                .appendChild(stepDiv);
 
-        let instructions = "";
-
-        steps.forEach((step, index) => {
-
-            const text = step.value.trim();
-
-            if (text !== "") {
-                instructions += `${index + 1}. ${text}\n`;
-            }
+            stepDiv.querySelector("textarea").focus();
 
         });
 
-        document.getElementById("instructions").value = instructions;
-    });
 
-    document.getElementById("addIngredient").addEventListener("click", function () {
+    document.getElementById("recipeForm")
+        .addEventListener("submit", function () {
 
-        const ingredientDiv = document.createElement("div");
+            const steps = document.querySelectorAll(".step-input");
 
-        ingredientDiv.innerHTML = `
-            <input type="text"
-                   name="NewIngredientNames"
-                   class="form-control mb-2"
-                   placeholder="Enter an ingredient..." />
-        `;
+            let instructions = "";
+            let completedStep = 1;
 
-        document.getElementById("newIngredients").appendChild(ingredientDiv);
-    });
+            steps.forEach((step) => {
+
+                const text = step.value.trim();
+
+                if (text !== "") {
+
+                    instructions += `${completedStep}. ${text}\n`;
+
+                    completedStep++;
+
+                }
+
+            });
+
+            document.getElementById("instructions")
+                .value = instructions;
+
+        });
+
+
+    document.getElementById("addIngredient")
+        .addEventListener("click", function () {
+
+            const ingredientDiv = document.createElement("div");
+
+            ingredientDiv.innerHTML = `
+                    <input type="text"
+                           name="NewIngredientNames"
+                           class="form-control mb-2"
+                           placeholder="Enter an ingredient..."
+                           aria-label="New ingredient" />
+                `;
+
+            document.getElementById("newIngredients")
+                .appendChild(ingredientDiv);
+
+            ingredientDiv.querySelector("input").focus();
+
+        });
+
 </script>
