@@ -2,33 +2,62 @@
     ViewData["Title"] = "Home Page";
 }
 
-<div class="text-left">
-    <h1 class="display-4">Asmaa and Omar are hungry!</h1>
+<section class="home-hero">
 
-    <p>“Honey, what do you want for dinner?”</p>
-    <p>“I don't know. What do we have?”</p>
-    <p>“Should we cook, or should we go out?”</p>
-    <p>“Delivery or dine-in?”</p>
+    <h1 class="hero-title">BIG Appetite!</h1>
+    <br />
+    <h2 class="hero-subtitle">
+        Big cravings. Little decisions.
+    </h2>
 
-    <p>
-        Let's make a list of all the ingredients and recipes we know and love.
+    <p class="hero-description">
+        Discover what we can cook, remember what
+        we've craved, and explore our favorite
+        places to eat.
     </p>
 
-    <p>
-        We can save our favorite recipes and search or filter them based on
-        what ingredients we have on hand.
-    </p>
+    <h3 class="hero-tagline">
+        Because we love food and we are indecisive!
+    </h3>
 
-    <p>
-        We can also keep track of our favorite restaurants and the foods
-        we order most often.
-    </p>
+</section>
 
-    <p>
-        Now we can see what we could cook, what we're craving, and where we
-        could go—all in one place.
-    </p>
+<section class="home-menu">
 
-    <h3>Let's Eat</h3>
+    <h2 class="menu-heading">What's on the menu?</h2>
 
-</div>
+    <div class="menu-grid">
+
+        <a asp-controller="Recipe"
+           asp-action="Index"
+           class="menu-card recipe-card">
+
+            <span class="menu-icon">📖</span>
+            <h3>Recipe Book</h3>
+            <p>Find something delicious.</p>
+
+        </a>
+
+        <a asp-controller="Ingredient"
+           asp-action="Index"
+           class="menu-card pantry-card">
+
+            <span class="menu-icon">🥕</span>
+            <h3>The Pantry</h3>
+            <p>Cook with what we have.</p>
+
+        </a>
+
+        <a asp-controller="Recipe"
+           asp-action="Create"
+           class="menu-card add-card">
+
+            <span class="menu-icon">🍳</span>
+            <h3>Add a Recipe</h3>
+            <p>Something worth saving.</p>
+
+        </a>
+
+    </div>
+
+</section>
