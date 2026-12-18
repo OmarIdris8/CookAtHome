@@ -7,10 +7,11 @@
         .OrderBy(ir => ir.Ingredient.Name)
         .ToList();
 
-    var steps = (Model.Instructions ?? "")
-        .Split('\n', StringSplitOptions.RemoveEmptyEntries)
-        .Where(s => !string.IsNullOrWhiteSpace(s))
-        .ToList();
+    var steps = System.Text.RegularExpressions.Regex
+    .Split(Model.Instructions ?? "", @"\r?\n|(?<!\S)\d+\.\s+")
+    .Select(s => s.Trim())
+    .Where(s => !string.IsNullOrWhiteSpace(s))
+    .ToList();
 
     int stepNumber = 0;
 }

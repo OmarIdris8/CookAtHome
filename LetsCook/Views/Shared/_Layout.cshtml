@@ -1,48 +1,204 @@
-﻿<!DOCTYPE html>
+﻿@{
+    var currentController =
+        ViewContext.RouteData.Values["controller"]?.ToString();
+
+    var currentAction =
+        ViewContext.RouteData.Values["action"]?.ToString();
+
+    var isHome =
+        currentController == "Home" &&
+        currentAction == "Index";
+
+    var isRecipeBook =
+        currentController == "Recipe" &&
+        currentAction != "Create";
+
+    var isPantry =
+        currentController == "Ingredient";
+
+    var isAddRecipe =
+        currentController == "Recipe" &&
+        currentAction == "Create";
+}
+
+<!DOCTYPE html>
+
 <html lang="en">
+
 <head>
+
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - LetsCook</title>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/LetsCook.styles.css" asp-append-version="true" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - BIG Appetite!</title>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/LetsCook.styles.css"
+          asp-append-version="true" />
+
 </head>
-<body>
-    <header>
-        <nav class="navbar navbar-expand-lg navbar-light" style="background-color: #d6efff;">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Lets Cook</a>
-                <div class="collapse navbar-collapse">
-                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+<body class="app-body">
+
+    <!-- MAIN NAVIGATION -->
+
+    <header class="app-header">
+
+        <nav class="navbar navbar-expand-lg appetite-navbar">
+
+            <div class="container-fluid appetite-nav-container">
+
+                <!-- BRAND -->
+
+                <a class="navbar-brand appetite-brand"
+                   asp-area=""
+                   asp-controller="Home"
+                   asp-action="Index">
+
+                    BIG Appetite!
+
+                </a>
+
+
+                <!-- MOBILE MENU -->
+
+                <button class="navbar-toggler appetite-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#appetiteNavigation"
+                        aria-controls="appetiteNavigation"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+
+                    <span></span>
+                    <span></span>
+                    <span></span>
+
+                </button>
+
+
+                <!-- NAVIGATION LINKS -->
+
+                <div class="collapse navbar-collapse"
+                     id="appetiteNavigation">
+
+                    <ul class="navbar-nav ms-auto appetite-nav-links">
+
                         <li class="nav-item">
-                            <a class="nav-link" asp-controller="Recipe" asp-action="Index">Recipes</a>
+
+                            <a class="nav-link @(isHome ? "active" : "")"
+                               asp-controller="Home"
+                               asp-action="Index">
+
+                                Home
+
+                            </a>
+
                         </li>
+
                         <li class="nav-item">
-                            <a class="nav-link" asp-controller="Ingredient" asp-action="Index">Ingredients</a>
+
+                            <a class="nav-link @(isRecipeBook ? "active" : "")"
+                               asp-controller="Recipe"
+                               asp-action="Index">
+
+                                Recipe Book
+
+                            </a>
+
                         </li>
+
                         <li class="nav-item">
-                            <a class="nav-link" asp-controller="Recipe" asp-action="Create">Add Recipe</a>
+
+                            <a class="nav-link @(isPantry ? "active" : "")"
+                               asp-controller="Ingredient"
+                               asp-action="Index">
+
+                                The Pantry
+
+                            </a>
+
                         </li>
+
+                        <li class="nav-item">
+
+                            <a class="nav-link nav-add-recipe @(isAddRecipe ? "active" : "")"
+                               asp-controller="Recipe"
+                               asp-action="Create">
+
+                                + Add Recipe
+
+                            </a>
+
+                        </li>
+
                     </ul>
+
                 </div>
+
             </div>
+
         </nav>
+
     </header>
-    <div class="container">
+
+
+    <!-- PAGE CONTENT -->
+
+    <div class="container app-content">
+
         <main role="main" class="pb-3">
+
             @RenderBody()
+
         </main>
+
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2025 - LetsCook - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+
+    <!-- FOOTER -->
+
+    <footer class="appetite-footer">
+
+        <div class="container appetite-footer-content">
+
+            <span>
+                &copy; @DateTime.Now.Year BIG Appetite!
+            </span>
+
+            <a asp-area=""
+               asp-controller="Home"
+               asp-action="Privacy">
+
+                Privacy
+
+            </a>
+
         </div>
+
     </footer>
+
+
+    <!-- JAVASCRIPT -->
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <script src="~/js/site.js"
+            asp-append-version="true"></script>
+
     @await RenderSectionAsync("Scripts", required: false)
+
 </body>
+
 </html>

@@ -2,55 +2,572 @@
 
 @{
     ViewData["Title"] = "Edit Recipe";
-    var ingredients = ViewBag.Ingredients as List<LetsCook.Models.Ingredient>;
-    var selectedIds = Model.IngredientRecipes.Select(ir => ir.IngredientId).ToList();
+
+    var ingredients = ViewBag.Ingredients
+        as List<LetsCook.Models.Ingredient>
+        ?? new List<LetsCook.Models.Ingredient>();
+
+    var selectedIds = Model.IngredientRecipes
+        .Select(ir => ir.IngredientId)
+        .ToList();
+
+    var originalInstructions = Model.Instructions ?? "";
+
+    var steps = System.Text.RegularExpressions.Regex
+        .Split(originalInstructions, @"\r?\n|(?<!\S)\d+\.\s+")
+        .Select(s => s.Trim())
+        .Where(s => !string.IsNullOrWhiteSpace(s))
+        .ToList();
+
+    if (steps.Count == 0)
+    {
+        steps.Add("");
+    }
 }
 
-<h2>Edit Recipe</h2>
+<section class="recipe-header">
 
-<form asp-action="Edit" method="post">
-    <!-- REQUIRED so the POST knows which recipe -->
+    <p class="recipe-label">
+        BIG APPETITE! / BACK IN THE KITCHEN
+    </p>
+
+    <h1>A little fine-tuning.</h1>
+
+    <p>Good recipes only get better with time.</p>
+
+    <div class="recipe-header-bottom">
+
+        <span class="recipe-meta-item">
+            Editing: @Model.Name
+        </span>
+
+        <a asp-action="Details"
+           asp-route-id="@Model.Id"
+           class="back-pantry-btn">
+            View Recipe
+        </a>
+
+    </div>
+
+</section>
+
+
+<form asp-action="Edit"
+      asp-route-id="@Model.Id"
+      method="post"
+      class="recipe-form"
+      id="editRecipeForm">
+
     <input type="hidden" asp-for="Id" />
 
-    <div class="mb-3">
-        <label asp-for="Name" class="form-label"></label>
-        <input asp-for="Name" class="form-control" />
-        <span asp-validation-for="Name" class="text-danger"></span>
+    <div asp-validation-summary="ModelOnly"
+         class="text-danger">
     </div>
 
-    <div class="mb-3">
-        <label asp-for="Instructions" class="form-label"></label>
-        <textarea asp-for="Instructions" class="form-control"></textarea>
-        <span asp-validation-for="Instructions" class="text-danger"></span>
-    </div>
 
-    <div class="mb-3">
-        <label class="form-label">Ingredients</label>
-        <div>
-            @foreach (var ingredient in ingredients)
-            {
-                <div>
-                    <input type="checkbox"
-                           name="selectedIngredients"
-                           value="@ingredient.Id"
-                           @(selectedIds.Contains(ingredient.Id) ? "checked" : "") />
-                    <label>@ingredient.Name</label>
+    <!-- RECIPE NAME -->
+
+    <section class="create-panel name-panel">
+
+        <span class="section-number">
+            01 / THE NAME
+        </span>
+
+        <h2>What's cooking?</h2>
+
+        <label asp-for="Name" class="form-label">
+            Recipe Name
+        </label>
+
+        <input asp-for="Name"
+               class="form-control" />
+
+        <span asp-validation-for="Name"
+              class="text-danger">
+        </span>
+
+    </section>
+
+
+    <div class="create-grid">
+
+        <!-- EDIT COOKING STEPS -->
+
+        <section class="create-panel method-panel">
+
+            <span class="section-number">
+                02 / THE METHOD
+            </span>
+
+            <h2>Perfect the process.</h2>
+
+            <p>
+                Edit, rearrange, or remove your cooking steps.
+            </p>
+
+            <div id="editSteps">
+
+                @foreach (var step in steps)
+                {
+                    <div class="edit-step">
+
+                        <div class="edit-step-header">
+
+                            <span class="edit-step-number">
+                            </span>
+
+                            <strong class="edit-step-label">
+                                Step
+                            </strong>
+
+                            <div class="edit-step-actions">
+
+                                <button type="button"
+                                        class="step-control move-up"
+                                        title="Move step up"
+                                        aria-label="Move step up">
+                                    ↑
+                                </button>
+
+                                <button type="button"
+                                        class="step-control move-down"
+                                        title="Move step down"
+                                        aria-label="Move step down">
+                                    ↓
+                                </button>
+
+                                <button type="button"
+                                        class="step-control remove-step"
+                                        title="Remove step"
+                                        aria-label="Remove step">
+                                    ×
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <textarea class="form-control edit-step-input"
+                                  rows="3"
+                                  placeholder="Describe this cooking step...">@step</textarea>
+
+                    </div>
+                }
+
+            </div>
+
+            <button type="button"
+                    id="addEditStep"
+                    class="create-action-btn">
+                + Add Another Step
+            </button>
+
+            <p id="editStepCount"
+               class="edit-count">
+            </p>
+
+            <input type="hidden"
+                   asp-for="Instructions"
+                   id="editInstructions" />
+
+            <span asp-validation-for="Instructions"
+                  class="text-danger">
+            </span>
+
+            <p id="stepError"
+               class="text-danger"
+               role="alert"
+               hidden>
+                Please enter at least one cooking step.
+            </p>
+
+        </section>
+
+
+        <!-- EDIT INGREDIENTS -->
+
+        <section class="create-panel ingredients-panel">
+
+            <span class="section-number">
+                03 / THE GOOD STUFF
+            </span>
+
+            <h2>Ingredients.</h2>
+
+            <p>Adjust what goes into your recipe.</p>
+
+            <input type="search"
+                   id="editIngredientSearch"
+                   class="form-control"
+                   placeholder="Search ingredients..."
+                   aria-label="Search ingredients" />
+
+            <p id="editIngredientCount"
+               class="edit-count">
+            </p>
+
+            <div class="ingredient-grid">
+
+                @foreach (var ingredient in ingredients
+                    .OrderBy(i => i.Name))
+                {
+                    <label class="ingredient-option edit-ingredient-option"
+                           data-name="@ingredient.Name.ToLowerInvariant()">
+
+                        <input type="checkbox"
+                               name="selectedIngredients"
+                               value="@ingredient.Id"
+                               checked="@selectedIds.Contains(ingredient.Id)" />
+
+                        <span>@ingredient.Name</span>
+
+                    </label>
+                }
+
+            </div>
+
+
+            <!-- ADD NEW INGREDIENTS -->
+
+            <div class="new-ingredients-section">
+
+                <h3>Something missing?</h3>
+
+                <p>Add a new ingredient to your pantry.</p>
+
+                <div id="editNewIngredients">
+
+                    <input type="text"
+                           name="NewIngredientNames"
+                           class="form-control mb-2"
+                           placeholder="New ingredient name" />
+
                 </div>
-            }
+
+                <button type="button"
+                        id="addEditIngredient"
+                        class="create-action-btn">
+                    + Add Another Ingredient
+                </button>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- SAVE CHANGES -->
+
+    <section class="create-panel save-panel">
+
+        <div>
+
+            <span class="section-number">
+                04 / THE FINISHING TOUCH
+            </span>
+
+            <h2>Recipe perfected?</h2>
+
+            <p>Save your changes to the Recipe Book.</p>
+
         </div>
-    </div>
 
-    <div class="mb-3">
-        <label class="form-label">Add new ingredient (optional)</label>
-        <input type="text" name="NewIngredientName" class="form-control" />
-    </div>
+        <div class="edit-save-actions">
 
-    <button type="submit" class="btn btn-primary">Save Changes</button>
-    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+            <button type="submit"
+                    class="save-recipe-btn">
+                Save Changes
+            </button>
+
+            <a asp-action="Details"
+               asp-route-id="@Model.Id"
+               class="back-pantry-btn">
+                Cancel
+            </a>
+
+        </div>
+
+    </section>
+
 </form>
 
+
 @section Scripts {
+
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
+
+    <script>
+
+        const editForm =
+            document.getElementById("editRecipeForm");
+
+        const stepContainer =
+            document.getElementById("editSteps");
+
+
+        // RENUMBER ALL STEPS
+
+        function renumberSteps() {
+
+            const steps =
+                stepContainer.querySelectorAll(".edit-step");
+
+            steps.forEach((step, index) => {
+
+                step.querySelector(".edit-step-number")
+                    .textContent =
+                    String(index + 1).padStart(2, "0");
+
+                step.querySelector(".edit-step-label")
+                    .textContent = `Step ${index + 1}`;
+
+                step.querySelector(".edit-step-input")
+                    .setAttribute(
+                        "aria-label",
+                        `Cooking step ${index + 1}`
+                    );
+
+                step.querySelector(".move-up")
+                    .disabled = index === 0;
+
+                step.querySelector(".move-down")
+                    .disabled = index === steps.length - 1;
+
+                step.querySelector(".remove-step")
+                    .disabled = steps.length === 1;
+
+            });
+
+            document.getElementById("editStepCount")
+                .textContent = `${steps.length} cooking steps`;
+
+        }
+
+
+        // ADD A NEW STEP
+
+        document.getElementById("addEditStep")
+            .addEventListener("click", function () {
+
+                const newStep =
+                    document.createElement("div");
+
+                newStep.className = "edit-step";
+
+                newStep.innerHTML = `
+                            <div class="edit-step-header">
+
+                                <span class="edit-step-number"></span>
+
+                                <strong class="edit-step-label">
+                                    Step
+                                </strong>
+
+                                <div class="edit-step-actions">
+
+                                    <button type="button"
+                                            class="step-control move-up"
+                                            aria-label="Move step up"
+                                            title="Move step up">
+                                        ↑
+                                    </button>
+
+                                    <button type="button"
+                                            class="step-control move-down"
+                                            aria-label="Move step down"
+                                            title="Move step down">
+                                        ↓
+                                    </button>
+
+                                    <button type="button"
+                                            class="step-control remove-step"
+                                            aria-label="Remove step"
+                                            title="Remove step">
+                                        ×
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                            <textarea
+                                class="form-control edit-step-input"
+                                rows="3"
+                                placeholder="Describe this cooking step..."></textarea>
+                        `;
+
+                stepContainer.appendChild(newStep);
+
+                renumberSteps();
+
+                newStep.querySelector("textarea").focus();
+
+            });
+
+
+        // MOVE OR REMOVE STEPS
+
+        stepContainer.addEventListener("click", function (event) {
+
+            const button =
+                event.target.closest(".step-control");
+
+            if (!button || button.disabled) return;
+
+            const step =
+                button.closest(".edit-step");
+
+            if (button.classList.contains("move-up")) {
+
+                const previous =
+                    step.previousElementSibling;
+
+                if (previous) {
+                    stepContainer.insertBefore(step, previous);
+                }
+
+            }
+
+            if (button.classList.contains("move-down")) {
+
+                const next =
+                    step.nextElementSibling;
+
+                if (next) {
+                    stepContainer.insertBefore(next, step);
+                }
+
+            }
+
+            if (button.classList.contains("remove-step")) {
+
+                if (stepContainer.children.length > 1) {
+                    step.remove();
+                }
+
+            }
+
+            renumberSteps();
+
+        });
+
+
+        // INGREDIENT SEARCH
+
+        const ingredientOptions =
+            editForm.querySelectorAll(".edit-ingredient-option");
+
+        document.getElementById("editIngredientSearch")
+            .addEventListener("input", function () {
+
+                const search =
+                    this.value.toLowerCase().trim();
+
+                ingredientOptions.forEach(option => {
+
+                    option.hidden =
+                        !option.dataset.name.includes(search);
+
+                });
+
+            });
+
+
+        // INGREDIENT COUNTER
+
+        function updateIngredientCount() {
+
+            const selected =
+                editForm.querySelectorAll(
+                    'input[name="selectedIngredients"]:checked'
+                );
+
+            document.getElementById("editIngredientCount")
+                .textContent =
+                `${selected.length} ingredients selected`;
+
+        }
+
+        ingredientOptions.forEach(option => {
+
+            option.querySelector("input")
+                .addEventListener(
+                    "change",
+                    updateIngredientCount
+                );
+
+        });
+
+
+        // ADD NEW INGREDIENT FIELD
+
+        document.getElementById("addEditIngredient")
+            .addEventListener("click", function () {
+
+                const input =
+                    document.createElement("input");
+
+                input.type = "text";
+
+                input.name = "NewIngredientNames";
+
+                input.className = "form-control mb-2";
+
+                input.placeholder = "New ingredient name";
+
+                document.getElementById("editNewIngredients")
+                    .appendChild(input);
+
+                input.focus();
+
+            });
+
+
+        // FORMAT INSTRUCTIONS BEFORE SAVING
+
+        editForm.addEventListener("submit", function (event) {
+
+            const steps = Array.from(
+                stepContainer.querySelectorAll(".edit-step-input")
+            )
+                .map(input => input.value.trim()
+                    .replace(/\r?\n/g, " "))
+                .filter(value => value !== "");
+
+            if (steps.length === 0) {
+
+                event.preventDefault();
+
+                document.getElementById("stepError")
+                    .hidden = false;
+
+                stepContainer.querySelector("textarea").focus();
+
+                return;
+
+            }
+
+            document.getElementById("stepError")
+                .hidden = true;
+
+            const formattedInstructions = steps
+                .map((step, index) => `${index + 1}. ${step}`)
+                .join("\n");
+
+            document.getElementById("editInstructions")
+                .value = formattedInstructions;
+
+        });
+
+
+        // INITIALIZE PAGE
+
+        renumberSteps();
+
+        updateIngredientCount();
+
+    </script>
 }
